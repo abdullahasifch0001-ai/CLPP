@@ -1,0 +1,43 @@
+# =============================================================================
+# docker-compose.yml
+# For LOCAL testing only (simulates the cloud container + a MySQL 8 instance).
+# In production (Render/Railway/AWS) you will NOT use this file — you'll point
+# the Dockerfile-based service at a managed MySQL instance (Aiven/PlanetScale/
+# Render MySQL) via environment variables instead.
+# =============================================================================
+version: "3.9"
+
+services:
+  clp_app:
+    build: .
+    container_name: clp_app
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: clp_db
+      DB_NAME: clp_database
+      DB_USER: clp_user
+      DB_PASS: clp_password
+      DB_PORT: 3306
+    depends_on:
+      - clp_db
+    volumes:
+      - ./uploads:/var/www/html/uploads
+
+  clp_db:
+    image: mysql:8.0
+    container_name: clp_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: clp_database
+      MYSQL_USER: clp_user
+      MYSQL_PASSWORD: clp_password
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - clp_db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+volumes:
+  clp_db_data:

@@ -1,0 +1,29 @@
+RewriteEngine On
+
+# Block direct execution of anything inside /python_scripts via the web server.
+# These files should ONLY ever be invoked by PHP's proc_open() in
+# includes/python_bridge.php — never reachable as a URL.
+RewriteRule ^python_scripts/ - [F,L]
+
+# Block direct browser access to /includes (bootstrap.php, python_bridge.php,
+# navbar.php) — these are meant to be require_once'd by other PHP files only.
+RewriteRule ^includes/ - [F,L]
+
+# Block listing/serving of /config (db.php holds connection logic).
+RewriteRule ^config/ - [F,L]
+
+# Deny execution of PHP inside the uploads directory, in case a malicious
+# file is ever crafted to look like a .php file despite MIME validation
+# (defense in depth — upload_handler.php already enforces strict MIME +
+# extension checks, but this ensures even a worst-case bad file can't run).
+<IfModule mod_php.c>
+    <Directory "uploads">
+        php_flag engine off
+    </Directory>
+</IfModule>
+
+<FilesMatch "\.php$">
+    <If "%{REQUEST_URI} =~ m#^/uploads/#">
+        Require all denied
+    </If>
+</FilesMatch>

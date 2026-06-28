@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+.env.local
+*.md
+node_modules
+uploads/*
+!uploads/.gitkeep
+.DS_Store
+docker-compose.yml

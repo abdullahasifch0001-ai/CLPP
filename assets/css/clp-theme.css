@@ -1,0 +1,242 @@
+/* =============================================================================
+   assets/css/clp-theme.css
+   Design identity for Collaborative Learning Platform.
+   Layered ON TOP of Bootstrap 5 (loaded from CDN in each page) rather than
+   replacing it — Bootstrap supplies grid/utilities, this file supplies the
+   actual visual personality so the app doesn't read as default Bootstrap.
+
+   Palette:
+     --clp-ink:      #1B1F3B  (deep indigo - primary, headers, nav)
+     --clp-paper:    #F7F5F0  (warm off-white background, not stark white)
+     --clp-amber:    #E8A33D  (signature accent - CTAs, progress, badges)
+     --clp-moss:     #4C7A6B  (secondary accent - success/done states)
+     --clp-clay:     #C1502E  (alerts / overdue / destructive)
+     --clp-line:     #DAD5C7  (hairline borders, dividers)
+
+   Type:
+     Display: "Fraunces" (serif, characterful) - headings, group names
+     Body/UI: "Inter" - everything else
+   ============================================================================= */
+
+:root {
+    --clp-ink: #1B1F3B;
+    --clp-ink-soft: #3A3F63;
+    --clp-paper: #F7F5F0;
+    --clp-paper-raised: #FFFFFF;
+    --clp-amber: #E8A33D;
+    --clp-amber-dark: #C7842A;
+    --clp-moss: #4C7A6B;
+    --clp-clay: #C1502E;
+    --clp-line: #DAD5C7;
+}
+
+body {
+    background-color: var(--clp-paper);
+    color: var(--clp-ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1, h2, h3, h4, .clp-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--clp-ink);
+}
+
+/* ---- Top navigation ---------------------------------------------------- */
+.clp-navbar {
+    background-color: var(--clp-ink);
+    border-bottom: 3px solid var(--clp-amber);
+}
+.clp-navbar .navbar-brand {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: var(--clp-paper) !important;
+    letter-spacing: -0.01em;
+}
+.clp-navbar .nav-link {
+    color: rgba(247, 245, 240, 0.78) !important;
+}
+.clp-navbar .nav-link:hover,
+.clp-navbar .nav-link.active {
+    color: var(--clp-amber) !important;
+}
+
+/* ---- Cards -------------------------------------------------------------- */
+.clp-card {
+    background: var(--clp-paper-raised);
+    border: 1px solid var(--clp-line);
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(27, 31, 59, 0.04);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.clp-card.clp-card-hoverable:hover {
+    box-shadow: 0 6px 18px rgba(27, 31, 59, 0.10);
+    transform: translateY(-2px);
+}
+.clp-card-header {
+    border-bottom: 1px solid var(--clp-line);
+    padding: 1rem 1.25rem;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+}
+
+/* ---- Buttons -------------------------------------------------------------
+   Override Bootstrap's default blue with the amber/ink identity. */
+.btn-clp-primary {
+    background-color: var(--clp-ink);
+    border-color: var(--clp-ink);
+    color: var(--clp-paper);
+}
+.btn-clp-primary:hover {
+    background-color: var(--clp-ink-soft);
+    border-color: var(--clp-ink-soft);
+    color: var(--clp-paper);
+}
+.btn-clp-accent {
+    background-color: var(--clp-amber);
+    border-color: var(--clp-amber);
+    color: var(--clp-ink);
+    font-weight: 600;
+}
+.btn-clp-accent:hover {
+    background-color: var(--clp-amber-dark);
+    border-color: var(--clp-amber-dark);
+    color: var(--clp-ink);
+}
+.btn-clp-outline {
+    background-color: transparent;
+    border: 1.5px solid var(--clp-ink);
+    color: var(--clp-ink);
+}
+.btn-clp-outline:hover {
+    background-color: var(--clp-ink);
+    color: var(--clp-paper);
+}
+
+/* ---- Progress bars (sub-task completion) -------------------------------- */
+.clp-progress {
+    height: 10px;
+    border-radius: 5px;
+    background-color: var(--clp-line);
+}
+.clp-progress .progress-bar {
+    background-color: var(--clp-amber);
+}
+
+/* ---- Status badges -------------------------------------------------------*/
+.clp-badge-pending {
+    background-color: rgba(193, 80, 46, 0.12);
+    color: var(--clp-clay);
+    border: 1px solid rgba(193, 80, 46, 0.3);
+}
+.clp-badge-done {
+    background-color: rgba(76, 122, 107, 0.12);
+    color: var(--clp-moss);
+    border: 1px solid rgba(76, 122, 107, 0.3);
+}
+.clp-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3em 0.7em;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ---- Invite code display -------------------------------------------------*/
+.clp-invite-code {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    background: var(--clp-ink);
+    color: var(--clp-amber);
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* ---- Chat / group workspace ----------------------------------------------*/
+.clp-chat-window {
+    height: 60vh;
+    overflow-y: auto;
+    background: var(--clp-paper-raised);
+    border: 1px solid var(--clp-line);
+    border-radius: 6px;
+    padding: 1rem;
+}
+.clp-message {
+    max-width: 75%;
+    padding: 0.55rem 0.9rem;
+    border-radius: 12px;
+    margin-bottom: 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+.clp-message-mine {
+    background: var(--clp-ink);
+    color: var(--clp-paper);
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+.clp-message-other {
+    background: #EFEBE2;
+    color: var(--clp-ink);
+    border-bottom-left-radius: 3px;
+}
+.clp-message-anon {
+    background: repeating-linear-gradient(135deg, #EFEBE2, #EFEBE2 6px, #E4DFD2 6px, #E4DFD2 12px);
+    font-style: italic;
+}
+.clp-message-meta {
+    font-size: 0.7rem;
+    opacity: 0.65;
+    margin-bottom: 0.15rem;
+}
+
+/* ---- Anonymous mode toggle --------------------------------------------- */
+.clp-anon-toggle .form-check-input:checked {
+    background-color: var(--clp-clay);
+    border-color: var(--clp-clay);
+}
+
+/* ---- Leaderboard ---------------------------------------------------------*/
+.clp-leaderboard-row {
+    border-bottom: 1px solid var(--clp-line);
+    padding: 0.6rem 0;
+}
+.clp-leaderboard-rank {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    color: var(--clp-amber-dark);
+    width: 2.2rem;
+    display: inline-block;
+}
+
+/* ---- Auth pages -------------------------------------------------------- */
+.clp-auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, var(--clp-ink) 0%, #2A2F52 55%, var(--clp-ink) 100%);
+}
+.clp-auth-card {
+    background: var(--clp-paper-raised);
+    border-radius: 10px;
+    padding: 2.5rem;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+.clp-auth-brand {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.8rem;
+    color: var(--clp-ink);
+}
+.clp-auth-brand .clp-dot {
+    color: var(--clp-amber);
+}
